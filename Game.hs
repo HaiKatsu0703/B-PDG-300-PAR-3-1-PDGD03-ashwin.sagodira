@@ -31,10 +31,22 @@ createSorceress :: Mob
 createSorceress = Witch (Just MagicWand)
 
 create :: String -> Maybe Mob
-create str
-    | str == "mummy" = Just createMummy
-    | str == "doomed archer" = Just createArcher
-    | str == "dead knight" = Just createKnight
-    | str == "witch" = Just createWitch
-    | str == "sorceress" = Just createSorceress
-    | otherwise  = Nothing
+create str = case str of
+    "mummy" -> Just createMummy
+    "dead knight" -> Just createKnight
+    "doomed archer" -> Just createArcher
+    "witch" -> Just createWitch
+    "sorceress" -> Just createSorceress
+    _ -> Nothing
+
+check :: String -> Bool
+check str 
+ | str == "Witch" = True
+ | str == "Skeleton" = True
+ | otherwise = False
+
+equip :: Item -> Mob -> Maybe Mob
+equip item mob = case mob of
+    Mummy -> Nothing
+    Witch _-> Just (Witch (Just item)) 
+    Skeleton _-> Just (Skeleton item)
