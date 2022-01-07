@@ -50,3 +50,10 @@ equip item mob = case mob of
     Mummy -> Nothing
     Witch _-> Just (Witch (Just item)) 
     Skeleton _-> Just (Skeleton item)
+
+instance (Show Mob) where
+    show Skeleton Bow = "doomed archer"
+    show Mummy = "mummy"
+    show Skeleton Sword = "dead knight"
+    show Witch MagicWand = "sorceress"
+    show Witch _ = "witch"
