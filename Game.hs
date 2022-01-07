@@ -29,3 +29,12 @@ createWitch = Witch Nothing
 
 createSorceress :: Mob
 createSorceress = Witch (Just MagicWand)
+
+create :: String -> Maybe Mob
+create str
+    | str == "mummy" = Just createMummy
+    | str == "doomed archer" = Just createArcher
+    | str == "dead knight" = Just createKnight
+    | str == "witch" = Just createWitch
+    | str == "sorceress" = Just createSorceress
+    | otherwise  = Nothing
