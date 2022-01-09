@@ -1,3 +1,4 @@
+{-# LANGUAGE AllowAmbiguousTypes #-}
 data Item =
   Sword |
   Bow   |
@@ -55,7 +56,21 @@ instance Show Mob where
     show (Skeleton Bow) = "doomed archer"
     show (Skeleton Sword) = "dead knight"
     show (Skeleton MagicWand) = "skeleton holding a magic wand"
-    --show (Witch MagicWand) = "sorceress"
     show (Witch _) = "witch"
-    --show (Witch Sword) = "witch holding a sword"
-    --show (Witch Bow) = "witch holding a bow"
+    show (Witch (Just MagicWand)) = "sorceress"
+    show (Witch (Just Sword)) = "witch holding a sword"
+    show (Witch (Just Bow)) = "witch holding a bow"
+
+class HasItem object where
+    getItem :: object -> Maybe Item
+    hasItem :: object -> Bool
+
+instance HasItem Mob where
+    hasItem Mummy = False
+    hasItem (Witch Nothing) = False
+    hasItem (Witch (Just z)) = True
+    hasItem (Skeleton z) = True
+    getItem (Witch Nothing) = Nothing
+    getItem (Witch (Just z)) = Just z
+    getItem Mummy = Nothing
+    getItem (Skeleton z) = Just z
