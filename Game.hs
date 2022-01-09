@@ -6,7 +6,7 @@ data Item =
 data Mob =
     Mummy   |
     Skeleton Item   |
-    Witch (Maybe Item)  deriving Eq
+    Witch (Maybe Item)  deriving (Eq)
 
 
 instance Show Item where
@@ -50,12 +50,12 @@ equip item mob = case mob of
     Witch _-> Just (Witch (Just item)) 
     Skeleton _-> Just (Skeleton item)
 
---instance Show Mob where
---    show Mummy = "mummy"
---    show Skeleton Bow = "doomed archer"
---    show Skeleton Sword = "dead knight"
---    show Skeleton MagicWand = "skeleton holding a magic wand"
-    --show Witch MagicWand = "sorceress"
-    --show Witch _ = "witch"
-    --show Witch Sword = "witch holding a sword"
-    --show Witch Bow = "witch holding a bow"
+instance Show Mob where
+    show Mummy = "mummy"
+    show (Skeleton Bow) = "doomed archer"
+    show (Skeleton Sword) = "dead knight"
+    show (Skeleton MagicWand) = "skeleton holding a magic wand"
+    --show (Witch MagicWand) = "sorceress"
+    show (Witch _) = "witch"
+    --show (Witch Sword) = "witch holding a sword"
+    --show (Witch Bow) = "witch holding a bow"
